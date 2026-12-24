@@ -1,106 +1,34 @@
-# 请参见[源地址](https://github.com/dotnetcore/FastGithub)
+# FastGitHub
 
+基于 [dotnetcore/FastGithub](https://github.com/dotnetcore/FastGithub) v2.1.5 的 GitHub 加速工具（Windows x64）。
+本项目移除了界面中的“打赏”页签及 `reward.png` 资源，其余功能与上游一致。
 
-# FastGithub
-github加速神器，解决github打不开、用户头像无法加载、releases无法上传下载、git-clone、git-pull、git-push失败等问题。
+> **声明**：原作者已删除 GitHub 仓库，本项目仅作搬运与备份，我们只是大自然的搬运工。仅供学习交流使用，请勿用于商业用途。
 
-### 0 写在前面
-* **fastgithub不具备“翻墙”功能,也没有相关的计划**
-* **fastgithub不支持Windows7等已被发行方停止支持的操作系统，并且也不会主动提供支持**
-* **fastgithub不能为您的游戏加速**
-* ***fastgithub没有主动在github和fastgithub@qq.com之外的任何渠道发布***
-`转载自https://github.com/dotnetcore/FastGithub`
+## 直接运行
 
-### 1 程序下载
-* [github-release下载](https://github.com/dotnetcore/fastgithub/releases)
-* 发送任意邮件到fastgithub@qq.com
-  
-### 2 部署方式
-#### 2.1 windows-x64桌面
-* 双击运行FastGithub.UI.exe 
+程序已预编译并放在 `publish/fastgithub_win-x64/` 目录，无需自行编译，直接进入该目录运行即可：
 
-#### 2.2 windows-x64服务 
-* `fastgithub.exe start` // 以windows服务安装并启动
-* `fastgithub.exe stop` // 以windows服务卸载并删除
+1. 双击 `publish/fastgithub_win-x64/FastGithub.UI.exe`（需要管理员权限，弹出 UAC 请选择“是”），托盘会出现图标并自动拉起 `fastgithub.exe`。
+2. 或右键以管理员身份运行同目录下的 `fastgithub.exe`（控制台模式）。
+3. 安装为 Windows 服务：`fastgithub.exe start`，卸载：`fastgithub.exe stop`。
 
-#### 2.3 linux-x64终端
-* `sudo ./fastgithub`
-* 设置系统自动代理为`http://127.0.0.1:38457`，或手动代理http/https为`127.0.0.1:38457`
-  
-#### 2.4 linux-x64服务
-* `sudo ./fastgithub start` // 以systemd服务安装并启动
-* `sudo ./fastgithub stop` // 以systemd服务卸载并删除
-* 设置系统自动代理为`http://127.0.0.1:38457`，或手动代理http/https为`127.0.0.1:38457`
+`appsettings/` 与 `dnscrypt-proxy/` 目录需与可执行文件放在一起，不能单独移动 exe。
 
-#### 2.5 macOS-x64
-* 双击运行fastgithub
-* 安装cacert/fastgithub.cer并设置信任
-* 设置系统自动代理为`http://127.0.0.1:38457`，或手动代理http/https为`127.0.0.1:38457`
-* [具体配置详情](https://github.com/dotnetcore/FastGithub/blob/master/MacOSXConfig.md)
+## 自己编译
 
-#### 2.6 docker-compose一键部署
-* 准备好docker 18.09, docker-compose.
-* 在源码目录下，有一个docker-compose.yaml 文件，专用于在实际项目中，临时使用github.com源码，而做的demo配置。
-* 根据自己的需要更新docker-compose.yaml中的sample和build镜像即可完成拉github.com源码加速，并基于源码做后续的操作。
+环境：.NET SDK（项目目标框架为 net7.0，已通过 NuGet 还原对应引用包与运行时包）。
 
-### 3 软件功能 
-* 提供域名的纯净IP解析；
-* 提供IP测速并选择最快的IP；
-* 提供域名的tls连接自定义配置；
-* google的CDN资源替换，解决大量国外网站无法加载js和css的问题；
-  
-### 4 证书验证
-#### 4.1 git
-git操作提示`SSL certificate problem`</br>
-需要关闭git的证书验证：`git config --global http.sslverify false`
+```bash
+dotnet publish FastGithub/FastGithub.csproj -c Release -r win-x64 --self-contained true \
+  -p:PublishSingleFile=true -p:PublishTrimmed=true -p:EnableCompressionInSingleFile=true \
+  -o publish/fastgithub_win-x64
+dotnet build FastGithub.UI/FastGithub.UI.csproj -c Release
+cp FastGithub.UI/bin/Release/net45/win-x64/FastGithub.UI.exe publish/fastgithub_win-x64/
+```
 
-#### 4.2 firefox
-firefox提示`连接有潜在的安全问题`</br>
-设置->隐私与安全->证书->查看证书->证书颁发机构，导入cacert/fastgithub.cer，勾选“信任由此证书颁发机构来标识网站”
+## 说明
 
-
-### 5 安全性说明
-FastGithub为每台不同的主机生成自颁发CA证书，保存在cacert文件夹下。客户端设备需要安装和无条件信任自颁发的CA证书，请不要将证书私钥泄露给他人，以免造成损失。
-
-### 6 合法性说明
-##### 《国际联网暂行规定》第六条规定：“计算机信息网络直接进行国际联网，必须使用邮电部国家公用电信网提供的国际出入口信道。任何单位和个人不得自行建立或者使用其他信道进行国际联网。”
-
-##### FastGithub本地代理使用的都是“公用电信网提供的国际出入口信道”，从国外Github服务器到国内用户电脑上FastGithub程序的流量，使用的是正常流量通道，其间未对流量进行任何额外加密（仅有网页原有的TLS加密，区别于VPN的流量加密），而FastGithub获取到网页数据之后发生的整个代理过程完全在国内，不再适用国际互联网相关之规定。
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
->>>> (2.1.4-22w47c)
+- FastGithub 不具备“翻墙”功能，仅针对 GitHub 及相关域名的 DNS 污染、解析缓慢、TLS SNI 干扰、资源加载失败等问题做本地加速。
+- 首次运行会在 `cacert/` 生成自签名 CA 证书并安装到系统“受信任的根证书颁发机构”，请勿泄露该目录中的私钥。
+- 若与其他代理软件同时开启会产生冲突，请先关闭其他系统代理。

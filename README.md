@@ -3,12 +3,14 @@
 基于 [dotnetcore/FastGithub](https://github.com/dotnetcore/FastGithub) v2.1.5 的 GitHub 加速工具（Windows x64）。
 本项目移除了界面中的“打赏”页签及 `reward.png` 资源，其余功能与上游一致。
 
+> **声明**：原作者已删除 GitHub 仓库，本项目仅作搬运与备份，我们只是大自然的搬运工。仅供学习交流使用，请勿用于商业用途。
+
 ## 直接运行
 
-预编译程序位于 `publish/fastgithub_win-x64/`：
+程序已预编译并放在 `publish/fastgithub_win-x64/` 目录，无需自行编译，直接进入该目录运行即可：
 
-1. 双击 `FastGithub.UI.exe`（需要管理员权限，弹出 UAC 请选择“是”），托盘会出现图标并自动拉起 `fastgithub.exe`。
-2. 或右键以管理员身份运行 `fastgithub.exe`（控制台模式）。
+1. 双击 `publish/fastgithub_win-x64/FastGithub.UI.exe`（需要管理员权限，弹出 UAC 请选择“是”），托盘会出现图标并自动拉起 `fastgithub.exe`。
+2. 或右键以管理员身份运行同目录下的 `fastgithub.exe`（控制台模式）。
 3. 安装为 Windows 服务：`fastgithub.exe start`，卸载：`fastgithub.exe stop`。
 
 `appsettings/` 与 `dnscrypt-proxy/` 目录需与可执行文件放在一起，不能单独移动 exe。
