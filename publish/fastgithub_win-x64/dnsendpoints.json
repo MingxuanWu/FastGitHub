@@ -1,0 +1,10 @@
+[
+  {
+    "host": "raw.githubusercontent.com",
+    "port": 443
+  },
+  {
+    "host": "centralus-2.in.applicationinsights.azure.com",
+    "port": 443
+  }
+]
